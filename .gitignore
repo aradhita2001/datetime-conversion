@@ -1,0 +1,26 @@
+# Compiled Java files
+bin/
+out/
+*.class
+
+# Build / helper artifacts
+sources.txt
+temp/
+
+# macOS system & metadata files
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# IDE files (IntelliJ, Eclipse, VS Code)
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+
+# Logs and local environment files
+*.log
+.env

@@ -9,10 +9,11 @@ public class AppSequence {
 
     public static void main(String[] args) throws Exception {
 
-        int workerCount = 6;
-        
+        String fileName = args.length == 0 ? "updated.sql" : args[0];
+        int workerCount = args.length > 1 ? Integer.parseInt(args[1]) : 6;
+
         GetQueries getQuery = new GetQueries();
-        List<FlatQuery> queries = getQuery.getQueries("updated-reverse.sql");
+        List<FlatQuery> queries = getQuery.getQueries(fileName);
         getQuery.close();
 
         CoordinatorSequence coordinator = new CoordinatorSequence(queries);

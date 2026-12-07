@@ -1,0 +1,157 @@
+SET XACT_ABORT ON;
+
+BEGIN TRANSACTION;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoSchedule', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoSchedule
+    (
+        SampleCode NVARCHAR(20) NOT NULL,
+        Notes NVARCHAR(100) NOT NULL,
+        CreatedAt DATETIME NOT NULL,
+        UpdatedAt DATETIME NOT NULL,
+        ScheduledAt DATETIME NOT NULL,
+        StartedAt DATETIME NOT NULL,
+        CompletedAt DATETIME NULL,
+        ReviewedAt DATETIME NOT NULL,
+        ApprovedAt DATETIME NOT NULL,
+        PublishedAt DATETIME NOT NULL,
+        ArchivedAt DATETIME NOT NULL,
+        ReminderAt DATETIME NOT NULL,
+        WindowOpensAt DATETIME NOT NULL,
+        WindowClosesAt DATETIME NOT NULL
+    );
+END;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoSensorReadings', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoSensorReadings
+    (
+        SensorName NVARCHAR(30) NOT NULL,
+        ReadingValue DECIMAL(9, 3) NOT NULL,
+        CapturedAt DATETIME NOT NULL,
+        ReceivedAt DATETIME NOT NULL,
+        ProcessedAt DATETIME NOT NULL,
+        ValidatedAt DATETIME NOT NULL,
+        AggregatedAt DATETIME NULL,
+        ExportedAt DATETIME NOT NULL,
+        RetentionEndsAt DATETIME NOT NULL,
+        CalibrationAt DATETIME NOT NULL,
+        MaintenanceAt DATETIME NOT NULL,
+        AlertAt DATETIME NOT NULL,
+        WindowStartAt DATETIME NOT NULL,
+        WindowEndAt DATETIME NOT NULL
+    );
+END;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoVisits', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoVisits
+    (
+        VisitorName NVARCHAR(60) NOT NULL,
+        VisitAt DATETIME NOT NULL,
+        CheckInAt DATETIME NOT NULL,
+        CheckOutAt DATETIME NULL
+    );
+END;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoInvoices', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoInvoices
+    (
+        InvoiceStatus NVARCHAR(30) NOT NULL,
+        IssuedAt DATETIME NOT NULL,
+        DueAt DATETIME NOT NULL,
+        PaidAt DATETIME NULL
+    );
+END;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoMessages', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoMessages
+    (
+        SenderName NVARCHAR(60) NOT NULL,
+        SentAt DATETIME NOT NULL,
+        DeliveredAt DATETIME NOT NULL,
+        ReadAt DATETIME NULL
+    );
+END;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoShipments', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoShipments
+    (
+        TrackingCode NVARCHAR(40) NOT NULL,
+        CreatedAt DATETIME NOT NULL,
+        ShippedAt DATETIME NOT NULL,
+        DeliveredAt DATETIME NULL
+    );
+END;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoAppointments', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoAppointments
+    (
+        CustomerName NVARCHAR(60) NOT NULL,
+        BookedAt DATETIME NOT NULL,
+        AppointmentAt DATETIME NOT NULL,
+        CancelledAt DATETIME NULL
+    );
+END;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoMaintenanceLogs', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoMaintenanceLogs
+    (
+        AssetName NVARCHAR(60) NOT NULL,
+        ReportedAt DATETIME NOT NULL,
+        StartedAt DATETIME NOT NULL,
+        CompletedAt DATETIME NULL
+    );
+END;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoPayments', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoPayments
+    (
+        PaymentMethod NVARCHAR(30) NOT NULL,
+        AttemptedAt DATETIME NOT NULL,
+        ProcessedAt DATETIME NOT NULL,
+        ReversedAt DATETIME NULL
+    );
+END;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoUserSessions', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoUserSessions
+    (
+        UserName NVARCHAR(60) NOT NULL,
+        LoginAt DATETIME NOT NULL,
+        LastActivityAt DATETIME NOT NULL,
+        LogoutAt DATETIME NULL
+    );
+END;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoInventorySnapshots', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoInventorySnapshots
+    (
+        WarehouseName NVARCHAR(60) NOT NULL,
+        CapturedAt DATETIME NOT NULL,
+        ImportedAt DATETIME NOT NULL,
+        PublishedAt DATETIME NULL
+    );
+END;
+
+IF OBJECT_ID(N'dbo.DatetimeDemoSupportTickets', N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.DatetimeDemoSupportTickets
+    (
+        TicketStatus NVARCHAR(30) NOT NULL,
+        OpenedAt DATETIME NOT NULL,
+        UpdatedAt DATETIME NOT NULL,
+        ResolvedAt DATETIME NULL
+    );
+END;
+
+COMMIT TRANSACTION;
